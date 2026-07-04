@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>WTS Subscriber Health — Dashboard Mockup</title>
+<style>
+  :root {
+    --bg: #0b0b0b;
+    --surface-0: #141413;
+    --surface-1: #1a1a19;
+    --surface-2: #201f1e;
+    --border: rgba(255,255,255,0.10);
+    --text-primary: #f5f4ef;
+    --text-secondary: #b8b6ac;
+    --text-muted: #898781;
+    --danger: #e66767;
+    --accent: #3987e5;
+    --gold: #e8b84b;
+    --grid: #2c2c2a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 40px 24px 64px; }
+  .topbar {
+    display: flex; align-items: baseline; justify-content: space-between;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 2px;
+  }
+  .title { font-size: 22px; font-weight: 500; letter-spacing: -0.01em; }
+  .tag {
+    font-size: 12px; color: var(--gold); border: 0.5px solid var(--border);
+    padding: 3px 10px; border-radius: 20px;
+  }
+  .sub { font-size: 13px; color: var(--text-secondary); margin-bottom: 28px; }
+  .kpis {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px; margin-bottom: 28px;
+  }
+  .kpi { background: var(--surface-1); border-radius: 10px; padding: 16px 18px; }
+  .kpi .lbl { font-size: 13px; color: var(--text-secondary); margin-bottom: 8px; }
+  .kpi .val { font-size: 26px; font-weight: 500; letter-spacing: -0.02em; }
+  .kpi .note { font-size: 12px; margin-top: 4px; }
+  .note.bad { color: var(--danger); }
+  .note.neutral { color: var(--text-secondary); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 680px) { .row { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface-2); border: 0.5px solid var(--border);
+    border-radius: 12px; padding: 18px 20px;
+  }
+  .card h3 { font-size: 15px; font-weight: 500; margin: 0 0 2px; }
+  .card .cap { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+  .chart-box { position: relative; width: 100%; }
+  .legend {
+    display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 10px;
+    font-size: 12px; color: var(--text-secondary);
+  }
+  .legend span { display: flex; align-items: center; gap: 6px; }
+  .sw { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .footer {
+    margin-top: 40px; padding-top: 20px; border-top: 0.5px solid var(--border);
+    font-size: 12px; color: var(--text-muted); line-height: 1.7;
+  }
+  .footer strong { color: var(--text-secondary); font-weight: 500; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="title">WTS subscriber health</div>
+    <div class="tag">Mockup · placeholder data</div>
+  </div>
+  <div class="sub">Local dashboard concept · all subscriber data stays on-box · last sync —</div>
+
+  <div class="kpis">
+    <div class="kpi">
+      <div class="lbl">Collectable subscribers</div>
+      <div class="val">61%</div>
+      <div class="note bad">39% uncollectable</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Retained via one show</div>
+      <div class="val">78%</div>
+      <div class="note neutral">Raising Reynolds</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">CAC : LTV</div>
+      <div class="val">$25 : $50</div>
+      <div class="note bad">1:2 — thin margin</div>
+    </div>
+    <div class="kpi">
+      <div class="lbl">Organic acquisition</div>
+      <div class="val">6%</div>
+      <div class="note bad">94% paid FB</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card">
+      <h3>Reported vs. collectable</h3>
+      <div class="cap">Panel 1 — the burner-card leak</div>
+      <div class="legend">
+        <span><span class="sw" style="background:#7fb0e8"></span>Reported</span>
+        <span><span class="sw" style="background:#3987e5"></span>Collected</span>
+      </div>
+      <div class="chart-box" style="height:180px;">
+        <canvas id="c1" role="img" aria-label="Bar chart comparing reported subscribers to successfully charged subscribers across four months, showing a persistent uncollectable gap."></canvas>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Retention by acquisition show</h3>
+      <div class="cap">Panel 2 — what people stay for</div>
+      <div class="legend">
+        <span><span class="sw" style="background:#3987e5"></span>Raising Reynolds</span>
+        <span><span class="sw" style="background:#898781"></span>Other shows</span>
+      </div>
+      <div class="chart-box" style="height:180px;">
+        <canvas id="c2" role="img" aria-label="Retention curves by the show that acquired each subscriber. Raising Reynolds retains far higher than all other shows combined."></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Cost to acquire vs. lifetime value, by channel</h3>
+    <div class="cap">Panel 3 — acquisition economics</div>
+    <div class="legend">
+      <span><span class="sw" style="background:#e66767"></span>CAC (cost to acquire)</span>
+      <span><span class="sw" style="background:#1baf7a"></span>LTV (lifetime value)</span>
+    </div>
+    <div class="chart-box" style="height:200px;">
+      <canvas id="c3" role="img" aria-label="Grouped bars comparing customer acquisition cost against lifetime value across Facebook ads, organic search, and referral channels."></canvas>
+    </div>
+  </div>
+
+  <div class="footer">
+    <strong>What this is:</strong> a concept mockup for a private, on-premise subscriber-intelligence dashboard for We The Studios. All numbers shown are illustrative placeholders. The real dashboard runs locally on a dedicated machine — no customer data is sent to any third-party cloud service.<br><br>
+    <strong>What's needed to make it live:</strong> a pseudonymized export of subscription events (signups, successful charges, failed charges, cancellations, plan, and the show or campaign that acquired each subscriber). Identity and payment fields are not required.<br><br>
+    <strong>The VDO Aigency</strong> · 2026
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+(function(){
+  var ink = '#898781', grid = '#2c2c2a';
+  function base(){
+    return {
+      responsive:true, maintainAspectRatio:false,
+      plugins:{ legend:{ display:false } },
+      scales:{
+        x:{ grid:{ display:false }, ticks:{ color:ink, font:{ size:11 } } },
+        y:{ grid:{ color:grid }, border:{ display:false }, ticks:{ color:ink, font:{ size:11 } } }
+      }
+    };
+  }
+
+  new Chart(document.getElementById('c1'), {
+    type:'bar',
+    data:{ labels:['Apr','May','Jun','Jul'],
+      datasets:[
+        { label:'Reported', data:[4200,4600,5100,5400], backgroundColor:'#7fb0e8', borderRadius:4, barPercentage:0.72, categoryPercentage:0.6 },
+        { label:'Collected', data:[2700,2900,3150,3300], backgroundColor:'#3987e5', borderRadius:4, barPercentage:0.72, categoryPercentage:0.6 } ] },
+    options: base()
+  });
+
+  var r = base(); r.scales.y.max = 100; r.scales.y.ticks.callback = function(v){ return v + '%'; };
+  new Chart(document.getElementById('c2'), {
+    type:'line',
+    data:{ labels:['M1','M2','M3','M4','M5','M6'],
+      datasets:[
+        { label:'Raising Reynolds', data:[100,88,80,74,70,67], borderColor:'#3987e5', backgroundColor:'#3987e5', tension:0.3, borderWidth:2, pointRadius:0 },
+        { label:'Other shows', data:[100,54,32,20,13,9], borderColor:'#898781', backgroundColor:'#898781', borderDash:[5,4], tension:0.3, borderWidth:2, pointRadius:0 } ] },
+    options: r
+  });
+
+  var e = base(); e.scales.y.ticks.callback = function(v){ return '$' + v; };
+  new Chart(document.getElementById('c3'), {
+    type:'bar',
+    data:{ labels:['Facebook ads','Organic search','Referral'],
+      datasets:[
+        { label:'CAC', data:[25,4,8], backgroundColor:'#e66767', borderRadius:4, barPercentage:0.72, categoryPercentage:0.55 },
+        { label:'LTV', data:[48,71,66], backgroundColor:'#1baf7a', borderRadius:4, barPercentage:0.72, categoryPercentage:0.55 } ] },
+    options: e
+  });
+})();
+</script>
+</body>
+</html>
